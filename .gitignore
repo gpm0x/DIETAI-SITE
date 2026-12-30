@@ -3,3 +3,6 @@ dist
 .vercel
 *.local
 .env*
+
+# Imagens originais (fontes dos WebP de public/app). Ver _fontes/LEIA-ME.md
+_fontes

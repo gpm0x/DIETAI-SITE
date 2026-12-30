@@ -31,11 +31,11 @@ export const RESPONSAVEIS = 'Eliel Nicolas e Gabriel Mota';
 
 /** Dimensoes reais dos prints, usadas em width/height para evitar CLS. */
 export const PRINT_LOJA = { largura: 720, altura: 1527 };
-export const PRINT_VIDEO = { largura: 382, altura: 786 };
-
 /**
- * Dimensoes reais do MP4 em public/dietAI.mp4 (video 2.0, 864x1920, 2 min 15 s).
- * O poster recortado tem outra proporcao, por isso as duas medidas sao separadas.
+ * Proporcao do MP4 em public/dietAI.mp4 (video 2.0, 864x1920, 2 min 15 s).
+ * O poster em public/app/video-poster.webp e um frame deste mesmo arquivo
+ * (t = 2:13), entao poster e video usam a mesma medida e o play nao desloca
+ * o layout.
  */
 export const VIDEO_DEMO = { largura: 864, altura: 1920 };
 

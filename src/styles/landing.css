@@ -143,17 +143,6 @@
 .dietai .selo{width:132px;height:auto;transition:transform .25s cubic-bezier(.2,.7,.3,1)}
 .dietai .selo:hover{transform:translateY(-2px)}
 
-/* ---------------------------------------------- Pendencias */
-.dietai .pendente{
-  display:inline-block;font-family:'Geist Mono',monospace;font-size:0.72rem;font-weight:500;
-  color:#8A5A1B;background:#FDF4E3;border:1px dashed #E2BE7F;
-  padding:3px 9px;border-radius:7px;
-}
-.dietai .bloco-pendente{
-  border:1px dashed #D7DEDC;background:#FAFCFB;
-  padding:clamp(20px,3vw,30px);border-radius:var(--r-mini);
-  display:grid;gap:12px;justify-items:start;
-}
 
 /* ---------------------------------------------- Cabecalho */
 .dietai-topo{position:sticky;top:0;z-index:60;padding:10px var(--gut) 0;pointer-events:none}
@@ -179,15 +168,6 @@
   font-weight:700;font-size:1.22rem;letter-spacing:-0.045em;color:var(--tinta);
 }
 .marca:hover{color:var(--tinta)}
-.marca .ponto{
-  width:11px;height:11px;border-radius:50%;background:var(--mint);flex:none;margin-right:10px;
-  box-shadow:0 0 0 4px rgba(6,214,160,.18);
-  animation:pulsar 2.6s ease-in-out infinite;
-}
-@keyframes pulsar{
-  0%,100%{box-shadow:0 0 0 4px rgba(6,214,160,.18)}
-  50%{box-shadow:0 0 0 8px rgba(6,214,160,.07)}
-}
 .marca .ai{color:var(--mint-texto)}
 
 /* ---------------------------------------------- Hero */
@@ -267,27 +247,6 @@
   .passos > :nth-child(3){margin-top:48px}
 }
 
-/* ---------------------------------------------- Tabela */
-.tabela{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:0.98rem}
-.tabela th,.tabela td{padding:16px 18px;vertical-align:top;border-bottom:1px solid var(--linha)}
-.tabela thead th{
-  font-family:'Geist Mono',monospace;font-size:var(--t-mini);letter-spacing:.1em;text-transform:uppercase;
-  font-weight:500;color:var(--tinta-2);
-}
-.tabela thead th:last-child{color:var(--mint-texto)}
-.tabela tbody th{font-weight:500;color:var(--tinta-2);width:26%}
-.tabela td:last-child{font-weight:500}
-.tabela tbody tr:last-child th,.tabela tbody tr:last-child td{border-bottom:0}
-.tabela .destaque{background:var(--mint-fundo)}
-@media (max-width:760px){
-  .tabela thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .tabela tbody tr{display:block;border-bottom:1px solid var(--linha);padding:14px 2px}
-  .tabela tbody th{display:block;width:auto;border:0;padding:0 0 8px;color:var(--tinta);font-weight:600}
-  .tabela tbody td{display:block;padding:3px 0;border:0;background:transparent}
-  .tabela tbody td::before{font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
-  .tabela tbody td:nth-of-type(1)::before{content:'Planilha ';color:var(--tinta-2)}
-  .tabela tbody td:nth-of-type(2)::before{content:'dietAI ';color:var(--mint-texto)}
-}
 
 /* ---------------------------------------------- FAQ */
 .faq{max-width:840px;display:grid;gap:10px}
@@ -504,17 +463,6 @@
 }
 .video-capa:hover .video-play{transform:scale(1.08)}
 
-/* capitulos do video */
-.capitulos{display:grid;gap:2px;margin-top:26px;max-width:40ch}
-.capitulos li{
-  display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:baseline;
-  padding:9px 10px;border-radius:9px;transition:background-color .2s;
-}
-.capitulos li:hover{background:rgba(255,255,255,.05)}
-.capitulos span{
-  font-family:'Geist Mono',monospace;font-size:0.76rem;color:var(--mint);letter-spacing:.04em;
-}
-.capitulos b{font-weight:500;color:#D6DEDC;font-size:0.93rem}
 
 
 

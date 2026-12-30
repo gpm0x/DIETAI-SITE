@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { PRINT_VIDEO, VIDEO_DEMO } from './constantes';
+import { VIDEO_DEMO } from './constantes';
 
 /**
- * O MP4 tem 54 MB. Ele só é requisitado depois do clique:
- * antes disso a página carrega apenas o poster em WebP (20 KB).
+ * O MP4 tem 54 MB. Ele só é requisitado depois do clique: antes disso a página
+ * carrega apenas o poster em WebP (33 KB), que é um frame do próprio vídeo
+ * (t = 2:13). Poster e vídeo usam a mesma proporção, então o play não desloca
+ * o layout.
  */
 export default function VideoDemonstracao() {
   const [tocando, setTocando] = useState(false);
@@ -33,9 +35,9 @@ export default function VideoDemonstracao() {
           <img
             className="video-peca"
             src="/app/video-poster.webp"
-            width={PRINT_VIDEO.largura}
-            height={PRINT_VIDEO.altura}
-            alt="Tela do dietAI com o plano de refeições já gerado, dividido por horário"
+            width={VIDEO_DEMO.largura}
+            height={VIDEO_DEMO.altura}
+            alt="Tela inicial do DietAI com o plano de hoje: quarta-feira, 2 de 4 refeições concluídas, 738 de 1287 kcal e a próxima refeição às 16:30"
             loading="lazy"
             decoding="async"
           />
