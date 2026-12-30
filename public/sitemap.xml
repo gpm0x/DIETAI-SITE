@@ -8,7 +8,19 @@
   </url>
   <url>
     <loc>https://dietai-pearl.vercel.app/privacidade</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dietai-pearl.vercel.app/termos</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://dietai-pearl.vercel.app/excluir-conta</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

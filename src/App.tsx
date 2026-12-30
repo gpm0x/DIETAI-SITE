@@ -2,8 +2,10 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { Suspense, lazy, useEffect } from 'react';
 import LandingPage from './pages/LandingPage';
 
-// A pagina legal sai do bundle da pagina de vendas.
+// As paginas legais saem do bundle da pagina de vendas.
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const DeleteAccount = lazy(() => import('./pages/DeleteAccount'));
+const Terms = lazy(() => import('./pages/Terms'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -21,6 +23,8 @@ function App() {
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/privacidade" element={<PrivacyPolicy />} />
+          <Route path="/excluir-conta" element={<DeleteAccount />} />
+          <Route path="/termos" element={<Terms />} />
           <Route path="*" element={<LandingPage />} />
         </Routes>
       </Suspense>

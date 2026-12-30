@@ -4,8 +4,8 @@ import BotaoPlayStore from './BotaoPlayStore';
 const SECOES = [
   ['#como-funciona', 'Como funciona'],
   ['#dentro-do-app', 'Dentro do app'],
+  ['#pro', 'Pro'],
   ['#feedback', 'Feedback'],
-  ['#fundadores', 'Fundadores'],
   ['#duvidas', 'Dúvidas'],
 ];
 
@@ -33,7 +33,7 @@ export default function Topo() {
     <header className="dietai-topo" data-rolou={rolou ? 'sim' : 'nao'}>
       <div className="barra">
         <a className="marca" href="#inicio" onClick={() => setAberto(false)}>
-          <span className="ponto" aria-hidden="true" />
+          <img className="icone" src="/logo-dietai.svg" width={30} height={30} alt="" aria-hidden="true" />
           diet<span className="ai">AI</span>
         </a>
 

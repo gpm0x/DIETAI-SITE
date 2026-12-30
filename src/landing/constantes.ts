@@ -5,9 +5,39 @@ export const PLAY_STORE_URL =
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/dietal_oficial/';
 
-/** Dimensões reais dos prints, usadas em width/height para evitar CLS. */
+/** Identificador do app na Google Play (o mesmo da PLAY_STORE_URL). */
+export const PLAY_STORE_ID = 'com.dietia.app';
+
+/**
+ * Nome do app como a ficha da Google Play o escreve (caixa alta), ao lado do
+ * wordmark usado neste site. As duas grafias convivem hoje.
+ */
+export const NOME_APP_LOJA = 'DIETAI';
+
+/** Canal de privacidade e exclusao de dados (paginas /privacidade e /excluir-conta). */
+export const EMAIL_PRIVACIDADE = 'suportedietai2026@gmail.com';
+
+/** Mailto da lista de espera do DietAI Pro (painel profissional, ainda nao lancado). */
+export const MAILTO_PRO = `mailto:${'suportedietai2026@gmail.com'}?subject=DietAI%20Pro`;
+
+/** Nota da ficha da Google Play, com a data da consulta. */
+export const NOTA_LOJA = 'Nota 5,0 na Google Play, com 3 avaliações. Consulta em 28/12/2026.';
+
+/** Prazo de resposta a pedidos de titular, em dias. */
+export const PRAZO_RESPOSTA_DIAS = 15;
+
+/** Responsaveis pelo tratamento dos dados. */
+export const RESPONSAVEIS = 'Eliel Nicolas e Gabriel Mota';
+
+/** Dimensoes reais dos prints, usadas em width/height para evitar CLS. */
 export const PRINT_LOJA = { largura: 720, altura: 1527 };
 export const PRINT_VIDEO = { largura: 382, altura: 786 };
+
+/**
+ * Dimensoes reais do MP4 em public/dietAI.mp4 (video 2.0, 864x1920, 2 min 15 s).
+ * O poster recortado tem outra proporcao, por isso as duas medidas sao separadas.
+ */
+export const VIDEO_DEMO = { largura: 864, altura: 1920 };
 
 export type TelaDoApp = {
   arquivo: string;
@@ -83,7 +113,7 @@ export type Pergunta = {
 export const PERGUNTAS: Pergunta[] = [
   {
     id: 'substitui',
-    pergunta: 'O dietAI substitui o nutricionista?',
+    pergunta: 'O DietAI substitui o nutricionista?',
     resposta: [
       'Não. O app monta uma sugestão de plano a partir dos dados informados. A avaliação clínica, a prescrição dietética e a responsabilidade técnica continuam com o nutricionista.',
       'No Brasil, a prescrição dietética é, em regra, atividade privativa do nutricionista.',
@@ -93,56 +123,44 @@ export const PERGUNTAS: Pergunta[] = [
     id: 'editar',
     pergunta: 'Posso editar as dietas geradas?',
     resposta: [
-      'Sim. Dentro do app você conversa com a IA para pedir ajustes (trocar um alimento, mudar a quantidade, remover algo) e revisa o plano novo antes de confirmar a atualização.',
-      '[CONFIRMAR: se existe edição manual item a item, além do ajuste por conversa]',
+      'Sim. Você troca ou remove alimentos direto no plano.',
+      'Também dá para pedir o ajuste conversando com a IA e revisar o plano novo antes de confirmar.',
     ],
   },
   {
     id: 'preco',
     pergunta: 'Quanto custa?',
     resposta: [
-      'Há dois planos: mensal, por R$ 19,99 por mês, e anual, por R$ 239 por ano (o equivalente a R$ 19,92 por mês).',
-      '[PREENCHER: o que é gratuito e o que entra nos planos pagos]',
+      'Baixar e usar o DietAI Individual no Android é grátis hoje: você registra refeições, água e progresso e conversa com a IA sem pagar nada.',
+      'Os planos mensal e anual ainda não estão disponíveis para assinatura dentro do app.',
     ],
   },
   {
     id: 'lgpd',
-    pergunta: 'Os dados dos meus pacientes ficam seguros (LGPD)?',
+    pergunta: 'Como meus dados são tratados?',
     resposta: [
-      '[PREENCHER: texto revisado pelo jurídico. Precisa dizer onde os dados ficam armazenados, por quanto tempo, quem tem acesso, qual a base legal do tratamento, como pedir exclusão e qual o contato do encarregado de dados.]',
-      'A política de privacidade publicada hoje está em /privacidade.',
+      'Usamos os dados que você informa para calcular e acompanhar o seu plano. Não vendemos dados pessoais. Para acessar, corrigir ou excluir, escreva para suportedietai2026@gmail.com. Detalhes em /privacidade.',
     ],
   },
   {
     id: 'responsabilidade',
     pergunta: 'Quem responde pelo plano?',
     resposta: [
-      'O profissional que revisa e aprova. O próprio app avisa na tela que o plano foi gerado automaticamente a partir das informações e dos objetivos declarados, e que as refeições podem ser ajustadas depois.',
-      '[PREENCHER: redação final revisada pelo jurídico e pelo CRN]',
+      'No Individual: o plano é uma sugestão automática a partir do que você informa. Ele não é prescrição. Para orientação clínica, procure um nutricionista.',
+      'No Pro (em breve), o nutricionista que aprovar o plano responde por ele.',
     ],
   },
   {
     id: 'patologias',
-    pergunta: 'Funciona para pacientes com patologias?',
+    pergunta: 'Funciona para quem tem alguma doença?',
     resposta: [
-      'O questionário da versão atual pergunta idade, peso, altura, gênero, nível de atividade e objetivo. Não há campo para patologia, alergia ou medicamento em uso.',
-      'Nesses casos, trate o resultado como rascunho: a adequação clínica depende da sua revisão. [CONFIRMAR: se existe campo de restrição em outra tela do app]',
-    ],
-  },
-  {
-    id: 'diretrizes',
-    pergunta: 'A IA segue quais diretrizes?',
-    resposta: [
-      '[PREENCHER: quais referências a IA usa como base do cálculo e da montagem. Por exemplo: DRIs, Guia Alimentar para a População Brasileira, consensos de sociedades. Enquanto não estiver confirmado, esta resposta não vai ao ar.]',
+      'O questionário não pergunta doença, alergia nem medicamento. Se for o seu caso, fale com um nutricionista antes de seguir qualquer plano.',
     ],
   },
   {
     id: 'ios',
     pergunta: 'Tem iOS?',
-    resposta: [
-      'Ainda não. Hoje o dietAI está publicado só na Play Store, para Android.',
-      '[CONFIRMAR: se existe previsão de iOS, para a página poder dizer "iOS em breve"]',
-    ],
+    resposta: ['Ainda não. Hoje o DietAI está disponível só para Android.'],
   },
 ];
 

@@ -234,6 +234,7 @@
   .cartao--largo{grid-column:span 4}
   .cartao--estreito{grid-column:span 2}
   .cartao--meio{grid-column:span 3}
+  .cartao--cheio{grid-column:span 6}
 }
 .cartao--escuro{background:var(--tinta);border-color:var(--tinta);color:var(--branco)}
 .cartao--escuro p{color:#98A3A0}
@@ -434,7 +435,45 @@
 /* ---------------------------------------------- Texto legal */
 .dietai .texto-legal{max-width:68ch;margin-top:clamp(22px,3vw,34px);color:var(--tinta-2)}
 .dietai .texto-legal p + p{margin-top:15px}
-.dietai .texto-legal h2{color:var(--tinta)}
+.dietai .texto-legal h2{color:var(--tinta);margin-top:clamp(30px,4vw,44px)}
+.dietai .texto-legal h2 + p{margin-top:14px}
+.dietai .texto-legal a{color:var(--mint-texto);text-decoration:underline;text-underline-offset:3px}
+.dietai .texto-legal a:hover{color:var(--tinta)}
+.dietai .texto-legal strong{color:var(--tinta);font-weight:600}
+
+/* listas das paginas legais */
+.dietai .lista-legal{margin-top:14px;display:grid;gap:9px;padding-left:0;list-style:none}
+.dietai .lista-legal li{position:relative;padding-left:20px;line-height:1.55}
+.dietai .lista-legal li::before{
+  content:'';position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;
+  background:var(--mint-borda);
+}
+
+/* passo a passo numerado */
+.dietai .passos{margin-top:18px;display:grid;gap:14px;padding-left:0;list-style:none;counter-reset:passo}
+.dietai .passos li{
+  counter-increment:passo;position:relative;padding-left:44px;line-height:1.55;
+  min-height:30px;display:flex;align-items:center;flex-wrap:wrap;
+}
+.dietai .passos li::before{
+  content:counter(passo);position:absolute;left:0;top:0;
+  width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--mint-fundo);border:1px solid var(--mint-borda);color:var(--mint-texto);
+  font-family:'Geist Mono',monospace;font-size:0.82rem;font-weight:500;
+}
+
+/* bloco de destaque (verificado no codigo / aviso) */
+.dietai .bloco-legal{
+  margin-top:clamp(22px,3vw,30px);
+  background:var(--branco);border:1px solid var(--linha);border-radius:var(--r-card);
+  padding:clamp(20px,3vw,30px);box-shadow:var(--sombra);
+}
+.dietai .bloco-legal .h3{color:var(--tinta)}
+.dietai .bloco-legal p{margin-top:12px}
+.dietai .bloco-legal .lista-legal li::before{background:var(--mint)}
+
+.dietai .acao-legal{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 
 /* ---------------------------------------------- Video */
 .video-cartao{
@@ -1035,3 +1074,68 @@
   font-size:.75rem;font-weight:600;letter-spacing:.02em;
 }
 @media (min-width:760px){.plano--destaque{transform:translateY(-10px)}.plano--destaque:hover{transform:translateY(-14px)}}
+
+/* ---------------------------------------------- Marca com o icone do app */
+.marca .icone{
+  width:30px;height:30px;flex:none;margin-right:10px;border-radius:9px;
+  display:block;
+}
+.rodape .marca .icone{width:34px;height:34px;border-radius:10px}
+
+/* ---------------------------------------------- Dois produtos */
+.produtos{
+  display:grid;gap:16px;grid-template-columns:1fr;align-items:stretch;
+  margin-top:clamp(32px,4vw,52px);
+}
+@media (min-width:860px){.produtos{grid-template-columns:1fr 1fr}}
+.produto{
+  display:flex;flex-direction:column;gap:14px;
+  background:var(--branco);border:1px solid var(--linha);border-radius:28px;
+  padding:clamp(26px,3.2vw,38px);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s;
+}
+.produto:hover{transform:translateY(-4px);box-shadow:var(--sombra-alta)}
+.produto .cabeca{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.produto .h3{letter-spacing:-0.03em}
+.produto p{color:var(--tinta-2);line-height:1.55}
+.produto .btn{margin-top:auto;align-self:flex-start}
+.produto--pro{background:var(--fundo);border-style:dashed;border-color:#D7DEDC}
+
+/* selo "Em breve" */
+.selo-breve{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--tinta);color:var(--branco);border-radius:var(--r-pill);
+  padding:4px 12px;font-family:'Geist Mono',monospace;
+  font-size:0.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+}
+.selo-breve::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--mint);flex:none;
+}
+
+/* botao inerte: existe o rotulo, nao existe a acao */
+.btn--inerte{
+  background:var(--fundo);color:var(--tinta-2);border-color:var(--linha);
+  cursor:default;box-shadow:none;
+}
+.btn--inerte:hover{transform:none;background:var(--fundo);color:var(--tinta-2)}
+
+/* ---------------------------------------------- Secao Pro (em breve) */
+.pro-cartao{
+  background:var(--tinta);color:var(--branco);border-radius:clamp(22px,3vw,32px);
+  padding:clamp(28px,4vw,56px);position:relative;overflow:hidden;
+}
+.pro-cartao::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(55% 65% at 12% 8%,rgba(6,214,160,.20),transparent 60%);
+}
+.pro-cartao > *{position:relative}
+.pro-cartao .h2{color:var(--branco)}
+.pro-cartao .lead{color:#A3AEAB}
+.pro-lista{display:grid;gap:12px;margin-top:clamp(26px,3vw,38px);padding-left:0;list-style:none}
+@media (min-width:880px){.pro-lista{grid-template-columns:repeat(3,1fr);gap:16px}}
+.pro-lista li{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:18px 20px;line-height:1.5;color:#D4DCDA;
+}
+.pro-nota{margin-top:clamp(22px,3vw,30px);color:#8E9A97;font-size:0.9rem;max-width:72ch}
+.pro-nota a{color:var(--mint)}

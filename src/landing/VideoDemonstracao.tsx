@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { PRINT_VIDEO } from './constantes';
+import { PRINT_VIDEO, VIDEO_DEMO } from './constantes';
 
 /**
- * O MP4 tem 23 MB. Ele só é requisitado depois do clique:
+ * O MP4 tem 54 MB. Ele só é requisitado depois do clique:
  * antes disso a página carrega apenas o poster em WebP (20 KB).
  */
 export default function VideoDemonstracao() {
@@ -15,8 +15,8 @@ export default function VideoDemonstracao() {
           className="video-peca"
           src="/dietAI.mp4"
           poster="/app/video-poster.webp"
-          width={PRINT_VIDEO.largura}
-          height={PRINT_VIDEO.altura}
+          width={VIDEO_DEMO.largura}
+          height={VIDEO_DEMO.altura}
           controls
           autoPlay
           playsInline
@@ -28,7 +28,7 @@ export default function VideoDemonstracao() {
           type="button"
           className="video-capa"
           onClick={() => setTocando(true)}
-          aria-label="Reproduzir a gravação de tela do dietAI, 5 minutos e 33 segundos"
+          aria-label="Reproduzir a gravação de tela do dietAI, 2 minutos e 15 segundos"
         >
           <img
             className="video-peca"

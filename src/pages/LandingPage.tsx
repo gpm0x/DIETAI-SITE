@@ -11,14 +11,12 @@ import usePalco from '../landing/usePalco';
 import {
   FEEDBACKS,
   FUNDADORES,
+  MAILTO_PRO,
+  NOTA_LOJA,
   PERGUNTAS,
   PRINT_LOJA,
   TELAS_DO_APP,
 } from '../landing/constantes';
-
-function Pendente({ children }: { children: string }) {
-  return <span className="pendente">{children}</span>;
-}
 
 function Rotulo({ children }: { children: string }) {
   return <p className="mono" style={{ color: 'var(--mint-texto)' }}>{children}</p>;
@@ -38,15 +36,6 @@ function Palavras({ texto, inicio = 0 }: { texto: string; inicio?: number }) {
     </>
   );
 }
-
-const CAPITULOS = [
-  ['0:00', 'Cadastro'],
-  ['0:48', 'Questionário, três etapas'],
-  ['1:18', 'Plano pronto na tela'],
-  ['2:14', 'Plano do dia, refeição por refeição'],
-  ['3:02', 'Hábitos, água e progresso'],
-  ['5:02', 'Dieta reescrita depois do ajuste'],
-];
 
 const TIRA = [
   'Questionário em 3 etapas',
@@ -108,32 +97,30 @@ export default function LandingPage() {
                 <span>Disponível na Google Play</span>
               </p>
 
-              <h1 className="h1" aria-label="Dieta montada em minutos. Decisão clínica continua sua.">
+              <h1 className="h1" aria-label="Um app, dois jeitos de cuidar da alimentação.">
                 <span aria-hidden="true">
-                  <Palavras texto="Dieta montada em minutos." />{' '}
+                  <Palavras texto="Um app," />{' '}
                   <span className="apagado">
-                    <Palavras texto="Decisão clínica continua sua." inicio={4} />
+                    <Palavras texto="dois jeitos de cuidar da alimentação." inicio={2} />
                   </span>
                 </span>
               </h1>
 
               <p className="lead entra entra-3">
-                O dietAI faz os cálculos e monta a primeira versão do plano. Você revisa, ajusta e
-                assina. Mais tempo de consulta, menos tempo em planilha.
+                DietAI Individual para a sua rotina. DietAI Pro, em breve, para quem acompanha
+                pacientes e alunos.
               </p>
 
               <div className="acoes entra entra-4">
-                <BotaoPlayStore origem="hero" texto="Testar no Android" comSeta />
-                <a className="btn btn--vazio" href="#como-funciona">
-                  Ver como funciona
+                <BotaoPlayStore origem="hero" texto="Baixar no Android" comSeta />
+                <a className="btn btn--vazio" href="#pro">
+                  Conhecer o Pro
                 </a>
               </div>
 
               <div className="micro entra entra-5">
                 <SeloPlayStore origem="hero" />
-                <span className="nota">
-                  <Pendente>[PREENCHER: o que é grátis / se pede cartão]</Pendente>
-                </span>
+                <span className="nota">Grátis para baixar no Android.</span>
               </div>
             </div>
           </div>
@@ -204,8 +191,8 @@ export default function LandingPage() {
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                     </span>
                     <span>
-                      <b>Você revisa antes de aprovar</b>
-                      <small>nada vira conduta sozinho</small>
+                      <b>Você ajusta o que não serve</b>
+                      <small>troca e remove direto no plano</small>
                     </span>
                   </p>
                 </div>
@@ -236,28 +223,74 @@ export default function LandingPage() {
           </div>
         </div>
 
+        {/* ============================================ DOIS PRODUTOS */}
+        <section className="sec">
+          <div className="wrap">
+            <div className="centro rev" style={{ maxWidth: '54ch', marginInline: 'auto' }}>
+              <Rotulo>01 / Os dois produtos</Rotulo>
+              <h2 className="h2" style={{ marginTop: '14px' }}>
+                Escolha por onde <span className="risco">você entra.</span>
+              </h2>
+            </div>
+
+            <div className="produtos rev-grupo">
+              <article className="produto">
+                <div className="cabeca">
+                  <h3 className="h3">DietAI Individual</h3>
+                  <span className="etiqueta">
+                    <b>Android</b>
+                    <span>Disponível</span>
+                  </span>
+                </div>
+                <p>
+                  Responda algumas perguntas e receba um plano com horários, refeições e macros.
+                  Registre o que comeu, a água e o peso.
+                </p>
+                <BotaoPlayStore origem="meio" texto="Baixar no Android" comSeta />
+              </article>
+
+              <article className="produto produto--pro">
+                <div className="cabeca">
+                  <h3 className="h3">DietAI Pro</h3>
+                  <span className="selo-breve">Em breve</span>
+                </div>
+                <p>
+                  Planos montados e editados pelo nutricionista, com acompanhamento em tempo real.
+                  Educadores físicos acompanham a adesão dos alunos.
+                </p>
+                <a className="btn btn--vazio" href={MAILTO_PRO}>
+                  Quero ser avisado
+                  <span className="bolha" aria-hidden="true">
+                    &#8594;
+                  </span>
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
         {/* ====================================== A IA MONTA, VOCÊ DECIDE */}
         <section className="sec">
           <div className="wrap">
             <div className="centro rev" style={{ maxWidth: '58ch', marginInline: 'auto' }}>
-              <Rotulo>01 / Antes de tudo</Rotulo>
+              <Rotulo>02 / Antes de tudo</Rotulo>
               <h2 className="h2" style={{ marginTop: '14px' }}>
                 A IA monta. <span className="risco" style={{ color: 'var(--mint-texto)' }}>Você decide.</span>
               </h2>
               <p className="lead" style={{ marginTop: '18px' }}>
-                A primeira versão sai em segundos. Ela é um rascunho técnico, não uma prescrição.
-                Quem confere e assina é você.
+                No Individual, a primeira versão do plano sai em segundos. Ela é uma sugestão
+                automática, não uma prescrição: você ajusta o que não serve antes de seguir.
               </p>
             </div>
 
             <div className="bento rev-grupo" style={{ marginTop: 'clamp(32px,4vw,52px)' }}>
               <article className="cartao cartao--escuro cartao--largo">
                 <p className="selo-num">01</p>
-                <h3 className="h3">Sua conduta continua sua</h3>
+                <h3 className="h3">O plano é seu para ajustar</h3>
                 <p>
-                  O app sugere refeições, horários e quantidades. Você troca o que não serve,
-                  corrige a porção e aprova. Nada vira conduta antes da sua revisão. O próprio app
-                  avisa isso no fim de cada plano:
+                  O app sugere refeições, horários e quantidades. Você troca ou remove alimentos
+                  direto no plano e corrige a porção. O próprio app avisa isso no fim de cada
+                  plano:
                 </p>
                 <div className="recorte">
                   <img
@@ -273,30 +306,20 @@ export default function LandingPage() {
 
               <article className="cartao cartao--estreito">
                 <p className="selo-num">02</p>
-                <h3 className="h3">Menos trabalho braçal</h3>
+                <h3 className="h3">Menos conta na mão</h3>
                 <p>
-                  Cálculo de necessidade energética, distribuição de macros e montagem das refeições
-                  saem prontos. Sobra tempo para anamnese, vínculo e retorno.
+                  Cálculo de calorias do dia, distribuição de macros e montagem das refeições saem
+                  prontos. Você parte de algo pronto em vez de uma tabela em branco.
                 </p>
               </article>
 
-              <article className="cartao cartao--mint cartao--meio">
+              <article className="cartao cartao--mint cartao--cheio">
                 <p className="selo-num">03</p>
-                <h3 className="h3">Diretrizes como base</h3>
-                <p>
-                  <Pendente>
-                    [PREENCHER: quais diretrizes a IA usa como referência, por exemplo DRIs e Guia
-                    Alimentar para a População Brasileira]
-                  </Pendente>
-                </p>
-              </article>
-
-              <article className="cartao cartao--meio">
-                <p className="selo-num">04</p>
                 <h3 className="h3">O que o app não faz</h3>
                 <p>
-                  Não avalia exame, não diagnostica e não substitui consulta. O questionário atual
-                  não pergunta patologia, alergia ou medicamento em uso.
+                  Não avalia exame, não diagnostica e não substitui consulta. O questionário não
+                  pergunta doença, alergia nem medicamento. Se for o seu caso, fale com um
+                  nutricionista antes de seguir qualquer plano.
                 </p>
               </article>
             </div>
@@ -307,7 +330,7 @@ export default function LandingPage() {
         <section className="sec" id="como-funciona" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="centro rev" style={{ maxWidth: '54ch', marginInline: 'auto' }}>
-              <Rotulo>02 / Como funciona</Rotulo>
+              <Rotulo>03 / Como funciona o Individual</Rotulo>
               <h2 className="h2" style={{ marginTop: '14px' }}>
                 Três passos, um plano na tela.
               </h2>
@@ -319,7 +342,7 @@ export default function LandingPage() {
                   <span className="bola" aria-hidden="true">
                     1
                   </span>
-                  <h3 className="h3">Conte o caso</h3>
+                  <h3 className="h3">Conte a sua rotina</h3>
                 </div>
                 <p className="nota" style={{ fontSize: '0.97rem' }}>
                   Idade, peso, altura, gênero, nível de atividade e objetivo. São três telas curtas,
@@ -346,7 +369,7 @@ export default function LandingPage() {
                 </div>
                 <p className="nota" style={{ fontSize: '0.97rem' }}>
                   O plano volta dividido por refeição, com horário, itens e os macros de cada uma. É
-                  daí que você parte, em vez de partir da planilha em branco.
+                  daí que você parte, em vez de uma tabela em branco.
                 </p>
                 <div className="tela">
                   <img
@@ -368,8 +391,8 @@ export default function LandingPage() {
                   <h3 className="h3">Ajuste e acompanhe</h3>
                 </div>
                 <p className="nota" style={{ fontSize: '0.97rem' }}>
-                  Paciente não toma leite? Você pede a troca em conversa com a IA, lê o plano novo
-                  item a item e só então confirma a atualização.
+                  Não toma leite? Você troca ou remove o alimento direto no plano, ou pede o ajuste
+                  conversando com a IA e confirma depois de ler o que mudou.
                 </p>
                 <div className="tela">
                   <img
@@ -385,10 +408,7 @@ export default function LandingPage() {
             </div>
 
             <p className="nota rev" style={{ marginTop: '30px', maxWidth: '70ch' }}>
-              Medido no vídeo desta página: do início do cadastro até o plano na tela, 1 min 18 s.{' '}
-              <Pendente>
-                [CONFIRMAR: se esse número pode ir ao ar e em que condições foi medido]
-              </Pendente>
+              No vídeo desta página, o plano aparece 1 min 18 s depois do início do cadastro.
             </p>
           </div>
         </section>
@@ -400,100 +420,21 @@ export default function LandingPage() {
               <div className="conteudo">
                 <div>
                   <p className="mono" style={{ color: 'var(--mint)' }}>
-                    03 / Demonstração
+                    04 / Demonstração
                   </p>
                   <h2 className="h2" style={{ marginTop: '14px' }}>
                     O fluxo inteiro, sem corte.
                   </h2>
                   <p className="lead" style={{ marginTop: '18px' }}>
-                    Gravação de tela do app em Android: cadastro, questionário, plano gerado, ajuste
-                    por conversa e acompanhamento. 5 min 33 s. O vídeo só começa a baixar quando
-                    você clica.
+                    Gravação de tela do DietAI Individual em Android, 2 min 15 s. O vídeo só começa
+                    a baixar quando você clica.
                   </p>
 
-                  <ul className="capitulos">
-                    {CAPITULOS.map(([tempo, titulo]) => (
-                      <li key={tempo}>
-                        <span>{tempo}</span>
-                        <b>{titulo}</b>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <p className="nota" style={{ marginTop: '22px', color: '#8E9A97' }}>
-                    O logo que aparece dentro do app é diferente do ícone publicado na Play Store e
-                    da marca usada neste site.{' '}
-                    <Pendente>[CONFIRMAR: qual identidade é a oficial]</Pendente>
-                  </p>
                 </div>
 
                 <VideoDemonstracao />
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* =============================================== COMPARATIVO */}
-        <section className="sec" style={{ paddingTop: 0 }}>
-          <div className="wrap">
-            <div className="centro rev" style={{ maxWidth: '54ch', marginInline: 'auto' }}>
-              <Rotulo>04 / Comparativo</Rotulo>
-              <h2 className="h2" style={{ marginTop: '14px' }}>
-                Planilha e dietAI, lado a lado.
-              </h2>
-            </div>
-
-            <div
-              className="cartao rev"
-              style={{ marginTop: 'clamp(32px,4vw,48px)', padding: 'clamp(10px,2vw,22px)' }}
-            >
-              <table className="tabela">
-                <thead>
-                  <tr>
-                    <th scope="col">Etapa</th>
-                    <th scope="col">Na planilha</th>
-                    <th scope="col">No dietAI</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Primeira versão do plano</th>
-                    <td>Você monta do zero, refeição por refeição.</td>
-                    <td className="destaque">Sai pronta em segundos, com horário e itens por refeição.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Cálculo de macros</th>
-                    <td>Fórmula digitada à mão, uma célula por vez.</td>
-                    <td className="destaque">Calculado pelo app. Você confere na tela.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Troca de alimento</th>
-                    <td>Refaz a conta e a linha inteira.</td>
-                    <td className="destaque">Você pede a troca e revisa o que mudou antes de confirmar.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Onde o plano fica</th>
-                    <td>PDF ou foto da planilha, no WhatsApp.</td>
-                    <td className="destaque">Salvo no app, no celular de quem respondeu o questionário.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Acompanhamento</th>
-                    <td>Depende do paciente mandar notícia.</td>
-                    <td className="destaque">O app registra refeições concluídas, água e peso.</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Responsabilidade técnica</th>
-                    <td>Sua.</td>
-                    <td className="destaque">Sua. O plano é sugestão até você revisar.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p className="nota rev" style={{ marginTop: '18px', maxWidth: '70ch' }}>
-              Comparação feita com a versão Android publicada na Play Store, consultada em 19 de
-              novembro de 2026, e com a gravação de tela desta página.
-            </p>
           </div>
         </section>
 
@@ -508,8 +449,8 @@ export default function LandingPage() {
                   O que acontece <span className="risco">depois que o plano sai.</span>
                 </h2>
                 <p className="lead" style={{ marginTop: '16px' }}>
-                  O plano não termina na consulta. Quem recebeu o plano marca as refeições feitas,
-                  registra água e atualiza o peso.
+                  O plano não termina quando sai da tela. Você marca as refeições feitas, registra
+                  a água e atualiza o peso.
                 </p>
               </div>
             }
@@ -517,11 +458,52 @@ export default function LandingPage() {
 
           <div className="wrap">
             <p className="nota centro rev" style={{ marginTop: '28px', maxWidth: '74ch', marginInline: 'auto' }}>
-              Hoje o dietAI é um app de uso individual: cada pessoa responde o questionário no
-              próprio celular. Não existe painel para o profissional acompanhar vários pacientes em
-              um só lugar.{' '}
-              <Pendente>[CONFIRMAR: se e quando um painel profissional entra no roteiro]</Pendente>
+              O que está publicado hoje é o DietAI Individual: cada pessoa responde o questionário
+              no próprio celular. O painel para profissionais é o DietAI Pro, que ainda não está
+              disponível.
             </p>
+          </div>
+        </section>
+
+        {/* ======================================================== PRO */}
+        <section className="sec" id="pro" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="pro-cartao rev-zoom">
+              <p className="mono" style={{ color: 'var(--mint)' }}>
+                06 / DietAI Pro
+              </p>
+
+              <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+                <h2 className="h2">Para quem acompanha outras pessoas.</h2>
+                <span className="selo-breve">Em breve</span>
+              </div>
+
+              <p className="lead" style={{ marginTop: '18px' }}>
+                O painel do DietAI Pro ainda está em construção. Quando ele existir, é isto que você
+                vai poder fazer:
+              </p>
+
+              <ul className="pro-lista">
+                <li>Monte e ajuste o plano de cada paciente.</li>
+                <li>Veja refeições registradas, água e peso conforme o paciente atualiza.</li>
+                <li>O paciente autoriza o acesso e pode retirar essa autorização quando quiser.</li>
+              </ul>
+
+              <p className="pro-nota">
+                Profissionais de educação física acompanham a rotina e a adesão dos alunos. Montar e
+                editar a dieta continua sendo do nutricionista. Nada do Pro está no ar: não há preço,
+                assinatura nem área de acesso.
+              </p>
+
+              <div className="acoes-legal">
+                <a className="btn btn--mint" href={MAILTO_PRO}>
+                  Quero ser avisado
+                  <span className="bolha" aria-hidden="true">
+                    &#8594;
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -529,12 +511,12 @@ export default function LandingPage() {
         <section className="sec" id="feedback" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="centro rev" style={{ maxWidth: '58ch', marginInline: 'auto' }}>
-              <Rotulo>06 / Feedback do app</Rotulo>
+              <Rotulo>07 / Feedback do app</Rotulo>
               <h2 className="h2" style={{ marginTop: '14px' }}>
                 O que diz <span className="risco">quem já testou.</span>
               </h2>
               <p className="lead" style={{ marginTop: '16px' }}>
-                Mensagens enviadas por pessoas que baixaram o dietAI e usaram o app no próprio
+                Mensagens enviadas por pessoas que baixaram o DietAI e usaram o app no próprio
                 celular. Texto do jeito que chegou, sem nome, para preservar quem escreveu.
               </p>
             </div>
@@ -560,7 +542,7 @@ export default function LandingPage() {
                               <span className="av" aria-hidden="true">
                                 {i + 1}
                               </span>
-                              Usuário do dietAI · Android
+                              Usuário do DietAI · Android
                             </figcaption>
                           </figure>
                         );
@@ -572,8 +554,7 @@ export default function LandingPage() {
             </div>
 
             <p className="nota centro rev" style={{ marginTop: '22px' }}>
-              Relatos de usuários do app, não de profissionais de saúde.{' '}
-              <Pendente>[PREENCHER: nota na Play Store, número de avaliações e data da consulta]</Pendente>
+              Relatos de usuários do app, não de profissionais de saúde. {NOTA_LOJA}
             </p>
           </div>
         </section>
@@ -582,10 +563,13 @@ export default function LandingPage() {
         <section className="sec" id="preco" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="centro rev" style={{ maxWidth: '50ch', marginInline: 'auto' }}>
-              <Rotulo>07 / Preço</Rotulo>
+              <Rotulo>08 / Preço do Individual</Rotulo>
               <h2 className="h2" style={{ marginTop: '14px' }}>
                 Quanto custa.
               </h2>
+              <p className="lead" style={{ marginTop: '18px' }}>
+                Grátis: registrar refeições, água e progresso, e fazer perguntas à IA.
+              </p>
             </div>
 
             <div className="planos rev-grupo">
@@ -603,7 +587,7 @@ export default function LandingPage() {
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
-                <BotaoPlayStore origem="meio" texto="Assinar mensal" variante="vazio" comSeta />
+                <span className="btn btn--inerte">Planos em breve</span>
               </article>
 
               <article className="plano plano--destaque">
@@ -623,17 +607,14 @@ export default function LandingPage() {
                     <li key={r}>{r}</li>
                   ))}
                 </ul>
-                <BotaoPlayStore origem="meio" texto="Assinar anual" comSeta />
+                <span className="btn btn--inerte">Planos em breve</span>
               </article>
             </div>
 
-            <div
-              className="bloco-pendente rev"
-              style={{ marginTop: '22px', maxWidth: '74ch', marginInline: 'auto' }}
-            >
-              <Pendente>[PREENCHER: o que é gratuito e confirmar se a lista acima vale para os dois planos]</Pendente>
-              <Pendente>[PREENCHER: como funciona o teste e por quanto tempo]</Pendente>
-            </div>
+            <p className="nota centro rev" style={{ marginTop: '22px', maxWidth: '74ch', marginInline: 'auto' }}>
+              Os planos mensal e anual ainda não estão disponíveis para assinatura dentro do app.
+              Hoje o DietAI Individual é gratuito na Google Play.
+            </p>
           </div>
         </section>
 
@@ -641,12 +622,12 @@ export default function LandingPage() {
         <section className="sec" id="fundadores" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="centro rev" style={{ maxWidth: '58ch', marginInline: 'auto' }}>
-              <Rotulo>08 / Quem faz</Rotulo>
+              <Rotulo>09 / Quem faz</Rotulo>
               <h2 className="h2" style={{ marginTop: '14px' }}>
-                Os fundadores <span className="risco">do dietAI.</span>
+                Os fundadores <span className="risco">do DietAI.</span>
               </h2>
               <p className="lead" style={{ marginTop: '16px' }}>
-                O dietAI foi criado por Eliel Nicolas e Gabriel Mota. São eles que respondem pelo
+                O DietAI foi criado por Eliel Nicolas e Gabriel Mota. São eles que respondem pelo
                 produto, leem o feedback que chega e decidem o que entra na próxima versão.
               </p>
             </div>
@@ -669,7 +650,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <div className="corpo">
-                    <p>{f.bio.startsWith('[') ? <Pendente>{f.bio}</Pendente> : f.bio}</p>
+                    <p>{f.bio}</p>
                     {f.tags.length > 0 && (
                       <div className="tags">
                         {f.tags.map((t) => (
@@ -687,10 +668,10 @@ export default function LandingPage() {
                 Por que existe
               </p>
               <p>
-                Montar a primeira versão de uma dieta não deveria levar uma tarde de planilha. O
-                dietAI faz essa parte para sobrar tempo para o que precisa de gente.
+                O DietAI nasceu porque dieta pronta da internet não conhece a rotina de quem vai
+                segui-la. Eliel Nicolas e Gabriel Mota querem tornar o plano alimentar mais fácil de
+                entender e de cumprir.
               </p>
-              <Pendente>[CONFIRMAR: a história da empresa]</Pendente>
             </div>
           </div>
         </section>
@@ -699,7 +680,7 @@ export default function LandingPage() {
         <section className="sec" id="duvidas" style={{ paddingTop: 0 }}>
           <div className="wrap">
             <div className="centro rev" style={{ maxWidth: '54ch', marginInline: 'auto' }}>
-              <Rotulo>09 / Dúvidas</Rotulo>
+              <Rotulo>10 / Dúvidas</Rotulo>
               <h2 className="h2" style={{ marginTop: '14px' }}>
                 Perguntas que chegam antes do download.
               </h2>
@@ -719,9 +700,7 @@ export default function LandingPage() {
                   </summary>
                   <div className="resposta">
                     {item.resposta.map((paragrafo) => (
-                      <p key={paragrafo}>
-                        {paragrafo.startsWith('[') ? <Pendente>{paragrafo}</Pendente> : paragrafo}
-                      </p>
+                      <p key={paragrafo}>{paragrafo}</p>
                     ))}
                   </div>
                 </details>
@@ -737,14 +716,13 @@ export default function LandingPage() {
               <div className="conteudo">
                 <div>
                   <p className="mono" style={{ color: 'var(--mint)' }}>
-                    10 / Testar
+                    11 / Começar
                   </p>
                   <h2 className="h2" style={{ marginTop: '14px' }}>
-                    Teste com seu próximo paciente.
+                    Comece pelo seu plano.
                   </h2>
                   <p className="lead" style={{ marginTop: '18px' }}>
-                    Monte um plano de verdade em minutos e decida se vale a pena. Leva o tempo de
-                    uma anamnese curta.
+                    Responda o questionário no seu celular e veja o plano na tela em poucos minutos.
                   </p>
 
                   <div className="acoes">
@@ -753,8 +731,7 @@ export default function LandingPage() {
                   </div>
 
                   <p className="nota" style={{ marginTop: '22px', color: '#8E9A97' }}>
-                    Disponível para Android.{' '}
-                    <Pendente>[CONFIRMAR: previsão de iOS para publicar "iOS em breve"]</Pendente>
+                    Disponível para Android. Grátis para baixar.
                   </p>
                 </div>
 
